@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="584" viewBox="0 0 2048 584">
+  <defs>
+    <style>
+      .dark { fill:#2d3133; font-family:Arial, Helvetica, sans-serif; }
+      .gray { fill:#6f777b; font-family:Arial, Helvetica, sans-serif; }
+      .teal { fill:#0f8f86; font-family:Arial, Helvetica, sans-serif; }
+      .box { fill:#f7f8f8; stroke:#a4adb0; stroke-width:2; }
+      .tealbox { fill:#eef6f5; stroke:#0f968d; stroke-width:2; }
+      .userbox { fill:#eef6f5; stroke:#9fc4c0; stroke-width:2; }
+      .line { fill:none; stroke:#7b8487; stroke-width:2; }
+      .dash { fill:none; stroke:#0f968d; stroke-width:2.2; stroke-dasharray:8 7; }
+    </style>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7b8487"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f968d"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="2048" height="584" fill="white"/>
+
+  <!-- Titles -->
+  <text x="25" y="50" class="dark" font-size="39" font-weight="700">Conversation</text>
+  <text x="458" y="50" class="dark" font-size="39" font-weight="700">(a) Belief-State Tracking</text>
+  <text x="458" y="268" class="dark" font-size="39" font-weight="700">(b) State–Action Control</text>
+
+  <!-- Conversation boxes -->
+  <rect x="25" y="100" width="338" height="150" rx="8" class="userbox"/>
+  <text x="48" y="133" class="teal" font-size="27" font-weight="700">USER</text>
+  <text x="48" y="168" class="dark" font-size="28">Cheap restaurant in the</text>
+  <text x="48" y="202" class="dark" font-size="28">north. address and</text>
+  <text x="48" y="236" class="dark" font-size="28">phone number, please.</text>
+
+  <rect x="48" y="272" width="315" height="118" rx="8" class="box"/>
+  <text x="71" y="305" class="gray" font-size="27" font-weight="700">ASSISTANT</text>
+  <text x="71" y="340" class="dark" font-size="27">[…] Would you prefer</text>
+  <text x="71" y="373" class="dark" font-size="27">Italian or Indian?</text>
+
+  <rect x="25" y="412" width="338" height="90" rx="8" class="userbox"/>
+  <text x="48" y="445" class="teal" font-size="27" font-weight="700">USER</text>
+  <text x="48" y="483" class="dark" font-size="28">I would prefer Italian.</text>
+
+  <!-- Shared conversation spine -->
+  <path d="M363 175 H404" class="line"/>
+  <path d="M363 331 H404" class="line"/>
+  <path d="M363 457 H404" class="line"/>
+  <path d="M404 150 V471" class="line"/>
+
+  <!-- TOP: belief-state tracking (row centre y=150) -->
+  <path d="M404 150 H455" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="458" y="95" width="350" height="110" rx="8" class="box"/>
+  <text x="633" text-anchor="middle" y="141" class="dark" font-size="31">LM (prompt-based)</text>
+  <text x="633" text-anchor="middle" y="183" class="dark" font-size="31">Supervised DST (T5)</text>
+
+  <path d="M808 150 H865" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="866" y="85" width="400" height="130" rx="8" class="box"/>
+  <text x="1066" text-anchor="middle" y="119" class="dark" font-size="33" font-weight="700">Predicted Belief State</text>
+  <text x="1066" text-anchor="middle" y="156" class="dark" font-size="36">B̂ₜ</text>
+  <text x="1066" text-anchor="middle" y="182" class="dark" font-size="26">restaurant</text>
+  <text x="1066" text-anchor="middle" y="207" class="teal" font-size="26">Italian · north · cheap</text>
+
+  <path d="M1266 150 H1317" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="1318" y="110" width="151" height="80" rx="8" class="box"/>
+  <text x="1393" text-anchor="middle" y="161" class="dark" font-size="30">Query</text>
+  <path d="M1469 150 H1516" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="1517" y="110" width="93" height="80" rx="8" class="box"/>
+  <text x="1563" text-anchor="middle" y="161" class="dark" font-size="30">DB</text>
+  <path d="M1610 150 H1653" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="1654" y="110" width="103" height="80" rx="8" class="box"/>
+  <text x="1705" text-anchor="middle" y="161" class="dark" font-size="30">LM</text>
+  <path d="M1757 150 H1804" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="1805" y="101" width="213" height="98" rx="8" class="box"/>
+  <text x="1911" text-anchor="middle" y="145" class="dark" font-size="29">Assistant</text>
+  <text x="1911" text-anchor="middle" y="179" class="dark" font-size="29">Response</text>
+
+  <g transform="translate(0,14)">
+  <!-- BOTTOM: state-action control (row centre y=430) -->
+  <path d="M404 430 H455" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="458" y="390" width="156" height="80" rx="8" class="box"/>
+  <text x="536" text-anchor="middle" y="441" class="dark" font-size="30">LLM</text>
+
+  <path d="M614 430 H661" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="663" y="390" width="194" height="80" rx="8" class="box"/>
+  <text x="760" text-anchor="middle" y="441" class="dark" font-size="29">Base Query</text>
+  <path d="M857 430 H911" class="line" marker-end="url(#arrowGray)"/>
+
+  <!-- Structural readout, stacked above the base query -->
+  <rect x="663" y="280" width="290" height="66" rx="8" class="tealbox"/>
+  <text x="808" y="324" text-anchor="middle" class="dark" font-size="30">Structural Readout</text>
+  <path d="M600 390 V313 H660" class="dash" marker-end="url(#arrowTeal)"/>
+  <text x="440" y="345" class="teal" font-size="22">SEARCH-PRE</text>
+  <text x="440" y="371" class="teal" font-size="22">activations</text>
+  <path d="M953 313 H1090 V352" class="dash" marker-end="url(#arrowTeal)"/>
+
+  <!-- Controller -->
+  <rect x="914" y="355" width="352" height="150" rx="8" class="tealbox"/>
+  <text x="1090" text-anchor="middle" y="397" class="teal" font-size="31" font-weight="700">Controller</text>
+  <line x1="932" y1="414" x2="1247" y2="414" stroke="#b8d9d5" stroke-width="2"/>
+  <text x="1090" text-anchor="middle" y="452" class="dark" font-size="27">Protect · Resolve · Validate</text>
+  <text x="968" y="490" text-anchor="middle" class="teal" font-size="26" font-weight="700">ADD</text>
+  <text x="1088" y="490" text-anchor="middle" class="gray" font-size="26" font-weight="700">DELETE</text>
+  <text x="1203" y="490" text-anchor="middle" fill="#c1602d" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">REBIND</text>
+
+  <!-- Historical user evidence -->
+  <path d="M404 457 V560 H1090 V508" class="dash" marker-end="url(#arrowTeal)"/>
+  <text x="600" y="550" class="teal" font-size="26">Historical user evidence</text>
+
+  <!-- Controller output -->
+  <path d="M1266 430 H1317" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="1318" y="390" width="151" height="80" rx="8" class="box"/>
+  <text x="1393" text-anchor="middle" y="441" class="dark" font-size="30">Query</text>
+  <path d="M1469 430 H1516" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="1517" y="390" width="93" height="80" rx="8" class="box"/>
+  <text x="1563" text-anchor="middle" y="441" class="dark" font-size="30">DB</text>
+  <path d="M1610 430 H1653" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="1654" y="390" width="103" height="80" rx="8" class="box"/>
+  <text x="1705" text-anchor="middle" y="441" class="dark" font-size="30">LM</text>
+  <path d="M1757 430 H1804" class="line" marker-end="url(#arrowGray)"/>
+  <rect x="1805" y="381" width="213" height="98" rx="8" class="box"/>
+  <text x="1911" text-anchor="middle" y="425" class="dark" font-size="29">Assistant</text>
+  <text x="1911" text-anchor="middle" y="459" class="dark" font-size="29">Response</text>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lostmap"
+version = "1.0.0"
+description = "Lost with a Map: conversational state and behavioral reliability in language models (ICLR 2027)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{name = "Atahan Dokme"}]
+keywords = ["dialogue", "language models", "probing", "interpretability", "task-oriented dialogue"]
+# The core needs no deep-learning stack: scoring, the controller, the offline demo and
+# evaluation from a predictions file run with these four packages.
+dependencies = [
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "pyarrow>=14",
+    "huggingface_hub>=0.23",
+]
+
+[project.optional-dependencies]
+# run a checkpoint (binding test with --model, model adapter)
+model = ["torch>=2.5", "transformers>=4.54,<5", "accelerate>=0.34"]
+# the experiments of Sections 3 to 6 (python -m lostmap run), with the runtime packages of
+# ConvLab-3; ConvLab-3 itself is a checkout given by CONVLAB_SRC. The experiments were run with
+# numpy 1.26 (requirements-tested.txt has every version).
+experiments = [
+    "numpy>=1.26,<2", "torch>=2.5", "transformers>=4.54,<5", "accelerate>=0.34",
+    "scipy>=1.11", "scikit-learn>=1.5", "sentence-transformers>=3", "sentencepiece",
+    "boto3", "nltk", "fuzzywuzzy", "python-Levenshtein", "json_lines", "simplejson", "unidecode", "tabulate", "tensorboardX",
+]
+figures = ["matplotlib>=3.8"]
+paraphrase = ["openai>=1.40"]
+test = ["pytest>=8", "matplotlib>=3.8"]
+
+[project.scripts]
+lostmap = "lostmap.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lostmap*"]
+
+[tool.setuptools.package-data]
+lostmap = ["assets/multiwoz_db/*.json", "fixtures/*", "paper/scripts/**/*.py", "paper/src/**/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

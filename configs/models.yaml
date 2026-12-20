@@ -1,0 +1,126 @@
+# The eight instruction-tuned checkpoints of the paper (Table 2) and where each one is used (Table 3).
+#
+# revision        commit of the Hub snapshot used for the paper's runs (model and tokenizer)
+# analysis_layer  residual-stream layer of the Section 3 and 4 analyses: output of that block,
+#                 counted from zero (lostmap.lm.LanguageModel.hidden)
+# probe_layer     layer of the slot-presence probe of Sections 5 and 6, as an index into
+#                 hidden_states (0 is the embedding output); selected on simulator development turns
+# tau_z           margin threshold of the omission profiles (Appendix D.1)
+# gpus            cards the paper's runs spread the weights over (40 GiB each); placement only
+# coverage        which analyses exist for the checkpoint. No missing arm is imputed.
+#
+# layers, hidden_size  shape of the checkpoint; a local copy given with LOSTMAP_MODEL_PATH_<KEY> must
+#                 match it (its config.json is checked), so another model cannot run under this name
+#
+# To use another copy of the weights, set LOSTMAP_MODEL_PATH_<KEY>=/local/dir instead of editing
+# this file. To add a model, copy this directory, add an entry, and point LOSTMAP_CONFIGS at it.
+models:
+  qwen7b:
+    name: Qwen-7B-IT
+    abbrev: Q7
+    hub_id: Qwen/Qwen2.5-7B-Instruct
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    layers: 28
+    hidden_size: 3584
+    analysis_layer: 20
+    probe_layer: 28
+    tau_z: 0.0
+    gpus: 1
+    coverage: {readouts: true, causal: true, profiles: true, forcing: true, closed_loop: full}
+  llama8b:
+    name: Llama-8B-IT
+    abbrev: L8
+    hub_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    layers: 32
+    hidden_size: 4096
+    analysis_layer: 23
+    probe_layer: 30
+    tau_z: 0.0
+    gpus: 1
+    coverage: {readouts: true, causal: true, profiles: true, forcing: true, closed_loop: full}
+  mistral7b:
+    name: Mistral-7B-IT
+    abbrev: M7
+    hub_id: mistralai/Mistral-7B-Instruct-v0.3
+    revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+    layers: 32
+    hidden_size: 4096
+    analysis_layer: 23
+    probe_layer: 26
+    tau_z: 0.0
+    gpus: 1
+    coverage: {readouts: true, causal: true, profiles: true, forcing: true, closed_loop: full}
+  olmo7b:
+    name: OLMo-7B-IT
+    abbrev: O7
+    hub_id: allenai/OLMo-2-1124-7B-Instruct
+    revision: 470b1fba1ae01581f270116362ee4aa1b97f4c84
+    layers: 32
+    hidden_size: 4096
+    analysis_layer: 23
+    probe_layer: 27
+    tau_z: 2.5
+    gpus: 1
+    coverage: {readouts: true, causal: true, profiles: true, forcing: true, closed_loop: full}
+  olmo32b:
+    name: OLMo-32B-IT
+    abbrev: O32
+    hub_id: allenai/OLMo-2-0325-32B-Instruct
+    revision: b96024342a77a69aa0dda815c3454a671f477463
+    layers: 64
+    hidden_size: 5120
+    analysis_layer: 45
+    probe_layer: 62
+    tau_z: 0.0
+    gpus: 2
+    coverage: {readouts: true, causal: true, profiles: true, forcing: true, closed_loop: full}
+  mistral24b:
+    name: Mistral-24B-IT
+    abbrev: M24
+    hub_id: mistralai/Mistral-Small-24B-Instruct-2501
+    revision: 9527884be6e5616bdd54de542f9ae13384489724
+    layers: 40
+    hidden_size: 5120
+    analysis_layer: 28
+    probe_layer: null
+    tau_z: null
+    gpus: 2
+    coverage: {readouts: true, causal: true, profiles: false, forcing: false, closed_loop: none}
+  qwen72b:
+    name: Qwen-72B-IT
+    abbrev: Q72
+    hub_id: Qwen/Qwen2.5-72B-Instruct
+    revision: 495f39366efef23836d0cfae4fbe635880d2be31
+    layers: 80
+    hidden_size: 8192
+    analysis_layer: 57
+    probe_layer: 61
+    tau_z: 0.0
+    gpus: 4
+    coverage: {readouts: true, causal: true, profiles: true, forcing: true, closed_loop: partial}
+  llama70b:
+    name: Llama-70B-IT
+    abbrev: L70
+    hub_id: meta-llama/Llama-3.1-70B-Instruct
+    revision: 1605565b47bb9346c5515c34102e054115b4f98b
+    layers: 80
+    hidden_size: 8192
+    analysis_layer: 57
+    probe_layer: 70
+    tau_z: 0.0
+    gpus: 4
+    coverage: {readouts: true, causal: true, profiles: true, forcing: false, closed_loop: partial}
+
+# The five checkpoints behind every mean of Table 1.
+closed_loop_panel: [qwen7b, llama8b, mistral7b, olmo7b, olmo32b]
+
+# Auxiliary models.
+auxiliary:
+  t5_dst: {hub_id: t5-small, revision: df1b051c49625cf57a3d0d8d3863ed4d13564fe4}
+  retriever: {hub_id: sentence-transformers/all-mpnet-base-v2, revision: e8c3b32edf5434bc2275fc9bab85f82640a19130}
+  # ConvLab-3's language-understanding model for the simulated user (Sections 5 and 6): the fine-tuned
+  # archive below, which ConvLab-3 builds on bert-base-uncased.
+  user_nlu: {hub_id: ConvLab/bert-base-nlu, file: bertnlu_unified_multiwoz21_system_context3.zip, revision: ba21ed0b2df5cc8dea714cb4394545782f47cbca}
+  user_nlu_base: {hub_id: google-bert/bert-base-uncased, revision: 86b5e0934494bd15c9632b12f734a8a67f723594}
+  paraphraser: {api_model: gpt-4o-mini-2024-07-18, temperature: 0}

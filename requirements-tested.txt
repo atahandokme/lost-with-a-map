@@ -1,0 +1,29 @@
+# The environment the paper's experiments ran in (Appendix A.7). `pip install -e .` uses the
+# ranges in pyproject.toml; install these exact versions to match the reported runs.
+# Python 3.10.19, CUDA 12.1
+torch==2.5.1
+transformers==4.54.1
+accelerate==0.34.2
+numpy==1.26.4
+scipy==1.15.3
+scikit-learn==1.7.2
+sentence-transformers==5.3.0
+pyarrow==23.0.0
+huggingface_hub==0.36.2
+pyyaml==6.0.3
+matplotlib==3.10.8
+# runtime packages of ConvLab-3 (user simulator, template NLG, BERT NLU, MultiWOZ evaluator)
+boto3==1.43.68
+fuzzywuzzy==0.18.0
+json-lines==0.5.0
+nltk==3.9.4
+python-Levenshtein==0.27.4
+simplejson==4.1.1
+tabulate==0.10.0
+tensorboardX==2.6.5
+Unidecode==1.4.0
+# ConvLab-3 itself, needed for Sections 3 (SGD steps), 4, 5 and 6, is a checkout on CONVLAB_SRC
+# (`pip install -e ConvLab-3` would replace torch and transformers with the old versions it pins):
+#   GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/ConvLab/ConvLab-3.git
+#   git -C ConvLab-3 checkout 49503995689a6e80c5f09e83162a6f6c2c2ac8fb
+#   export CONVLAB_SRC=/path/to/ConvLab-3

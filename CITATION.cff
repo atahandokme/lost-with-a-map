@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or the companion dataset, please cite the paper below."
+title: "lostmap: code for Lost with a Map"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Dokme
+    given-names: Atahan
+    affiliation: Georgia Institute of Technology
+repository-code: "https://github.com/atahandokme/lost-with-a-map"
+preferred-citation:
+  type: article
+  title: "Lost with a Map: Conversational State and Behavioral Reliability in Language Models"
+  authors:
+    - family-names: Dokme
+      given-names: Atahan
+      affiliation: Georgia Institute of Technology
+    - family-names: Heck
+      given-names: Larry
+      affiliation: Georgia Institute of Technology
+  journal: "arXiv preprint arXiv:2609.33883"
+  year: 2026
+  url: "https://arxiv.org/abs/2609.33883"
+  notes: "Accepted at ICLR 2027"

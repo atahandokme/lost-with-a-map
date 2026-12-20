@@ -1,0 +1,2 @@
+{"item_id": "bind-test-0000-a", "query": "domain: restaurant; food: chinese; food: german"}
+{"item_id": "bind-test-0000-b", "query": "domain: restaurant; food: german; food: chinese"}

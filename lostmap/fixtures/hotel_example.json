@@ -1,0 +1,48 @@
+{
+ "description": "The hotel example of Figure 1 and Appendix F.3. Recorded outputs of Qwen-7B-IT from the paper's runs: nothing here is generated when the demo runs.",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+ "goal_seed": 992451,
+ "turn": 2,
+ "domain": "hotel",
+ "dialogue": [
+  "User: I also need a hotel. Are there any 4 stars available ? I would like a hotel please . I need one with wifi .",
+  "System: I found a couple of 4-star hotels for you. The a and b guest house is located in the east area, has moderate pricing, and is at 124 Tenison Road, CB1 2DP. They offer WiFi and you can reach them at 01223315702. Another option is the acorn guest house in the north area, also with moderate pricing, at 154 Chesterton Road, CB4 1DA. They also provide WiFi and you can contact them at 01223353888.",
+  "User: I ' m looking for a place that is at least a 4 star location ?",
+  "System: I found two 4-star guesthouses for you. The a and b guest house is in the east area, has moderate pricing, and is located at 124 Tenison Road, CB1 2DP. You can reach them at 01223315702. Another option is the acorn guest house in the north area, also with moderate pricing, at 154 Chesterton Road, CB4 1DA. They can be contacted at 01223353888. Both offer WiFi.",
+  "User: I actually am looking for a hotel . Do they have a 4 star rating ?"
+ ],
+ "reference": {
+  "stars": "4",
+  "internet": "yes",
+  "type": "hotel"
+ },
+ "recorded": {
+  "draft_query": "domain: hotel; stars: 4",
+  "probe_layer": 28,
+  "slot_probabilities": {
+   "type": 0.8914,
+   "pricerange": 0.022,
+   "area": 0.1578,
+   "parking": 0.009,
+   "internet": 0.8431,
+   "stars": 0.9997,
+   "name": 0.1621
+  },
+  "value_margin": {
+   "slot": "internet",
+   "prefix": "domain: hotel; internet:",
+   "current_value": "yes",
+   "log_probability": {
+    "yes": -0.34,
+    "no": -15.34
+   },
+   "margin": 15.0
+  },
+  "slot_forcing": {
+   "slot": "internet",
+   "appended": "; internet:",
+   "query": "domain: hotel; stars: 4; internet: yes"
+  }
+ }
+}
